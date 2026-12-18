@@ -20,14 +20,10 @@ my $t3 = io->file("$0/xxxxx/quack")->assert;
 eval {
     $t3->print("quack");
 };
-$TODO = "mkpath dies before throw is called";
 like($@, qr{^Can't make \Q$0\E/xxxxx/:\nmkdir });
-undef $TODO;
 
 my $t4 = io->file("$0/xxxxx/quack")->assert->errors(sub { die "my handler: @_" });
 eval {
     $t4->print("quack");
 };
-$TODO = "mkpath dies before throw is called";
 like($@, qr{^my handler: Can't make \Q$0\E/xxxxx/:\nmkdir });
-undef $TODO;
