@@ -1,6 +1,6 @@
 use strict; use warnings;
 use lib -e 't' ? 't' : 'test';
-use Test::More tests => 2;
+use Test::More tests => 4;
 use IO::All;
 
 my $t1 = io('quack');
@@ -14,3 +14,16 @@ eval {
     $t2->next;
 };
 like($@, qr{^Can't open directory 't/xxxxx':});
+
+# The folder can't be made, because its parent is this file.
+my $t3 = io->file("$0/xxxxx/quack")->assert;
+eval {
+    $t3->print("quack");
+};
+like($@, qr{^Can't make \Q$0\E/xxxxx/:\nmkdir });
+
+my $t4 = io->file("$0/xxxxx/quack")->assert->errors(sub { die "my handler: @_" });
+eval {
+    $t4->print("quack");
+};
+like($@, qr{^my handler: Can't make \Q$0\E/xxxxx/:\nmkdir });

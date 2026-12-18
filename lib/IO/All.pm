@@ -741,9 +741,9 @@ sub _assert_dirpath {
       CORE::mkdir($dir_name, $self->perms || 0755) or
       do {
           require File::Path;
-          File::Path::mkpath($dir_name, 0, $self->perms || 0755 );
+          eval { File::Path::mkpath($dir_name, 0, $self->perms || 0755 ); 1 };
       } or
-      $self->throw("Can't make $dir_name"));
+      $self->throw("Can't make $dir_name:\n$@"));
 }
 
 sub _assert_open {
