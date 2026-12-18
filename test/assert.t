@@ -1,6 +1,6 @@
 use strict; use warnings;
 use lib -e 't' ? 't' : 'test';
-use Test::More tests => 8;
+use Test::More tests => 9;
 use IO::All;
 use IO_All_Test;
 
@@ -32,5 +32,13 @@ ok(-f o_dir() . '/newpath/hello.txt');
 
     chdir($orig_path);
 }
+
+my $made;
+{
+    no warnings 'redefine'; # mock, not every machine has multiple drives
+    local *IO::All::_assert_dirpath = sub { $made = $_[1] };
+    io->file('Q:/newpath/hello.txt')->assert_filepath;
+}
+is( $made, 'Q:/newpath/', "Folder is made on the drive of the file.");
 
 del_output_dir();
