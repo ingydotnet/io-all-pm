@@ -19,7 +19,10 @@ sub os {
 
     $self->_spec_class($spec_map{$type});
 
-    $self->name( $self->_spec_class->catfile( @d, $f ) );
+    my $name = $self->_spec_class->catfile( @d, $f );
+    $name = $self->_spec_class->catpath( $v, $name, '' )
+      if $type eq 'win32';
+    $self->name( $name );
 
     return $self
 }

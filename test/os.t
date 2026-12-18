@@ -24,7 +24,5 @@ is("".io->dir('')->os('unix'), '');
 is("".io->file('')->os('unix'), '');
 
 # The first os('win32') makes them Windows paths on every system.
-$TODO = "os('win32') drops the volume of Windows paths";
 is( io->file('C:\foo\biff')->os('win32')->os('win32'), 'C:\foo\biff' );
 is( io->file('\\\\server\share\foo\biff')->os('win32')->os('win32'), '\\\\server\share\foo\biff' );
-undef $TODO;
