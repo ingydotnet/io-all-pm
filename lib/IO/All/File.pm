@@ -35,9 +35,7 @@ sub assert_filepath {
     my $self = shift;
     my $name = $self->pathname
       or return;
-    my $directory;
-    (undef, $directory) = File::Spec->splitpath($self->pathname);
-    $self->_assert_dirpath($directory);
+    $self->_assert_dirpath($self->filepath);
 }
 
 sub assert_open_backwards {

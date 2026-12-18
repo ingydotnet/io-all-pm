@@ -39,8 +39,6 @@ my $made;
     local *IO::All::_assert_dirpath = sub { $made = $_[1] };
     io->file('Q:/newpath/hello.txt')->assert_filepath;
 }
-$TODO = "The drive letter gets lost" if $^O eq 'MSWin32';
 is( $made, 'Q:/newpath/', "Folder is made on the drive of the file.");
-undef $TODO;
 
 del_output_dir();
